@@ -1,0 +1,9 @@
+names:
+- 0
+- 1
+- 2
+- 3
+nc: 4
+test: C:\Users\82108\Downloads\yolov5_flask_app\data\test
+train: C:\Users\82108\Downloads\yolov5_flask_app\data\train
+val: C:\Users\82108\Downloads\yolov5_flask_app\data\valid

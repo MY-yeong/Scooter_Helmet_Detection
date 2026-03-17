@@ -1,0 +1,118 @@
+<!-- main.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection with YOLO</title>
+
+    <style>
+        /* 기존 스타일은 그대로 유지 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #87CEEB; /* 연한 하늘색 */
+            color: white;
+        }
+
+        header {
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-video {
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        p {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .real-time-btn, input[type="submit"] {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #007BFF; /* 하늘색 */
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            width: 200px; /* 버튼 너비 조정 */
+            text-align: center; /* 텍스트 가운데 정렬 */
+        }
+
+        .real-time-btn:hover, input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        /* 추가된 스타일 */
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 10px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Scooter Enforcement Using YOLO</h1>
+        <h2></h2>
+    </header>
+
+    <!-- 기존 업로드 버튼 클릭 시 /new-upload로 리다이렉트 -->
+    <form method="post" enctype="multipart/form-data" action="/upload">
+        <input type="submit" value="Upload an existing file">
+    </form>
+
+    <!-- Real-Time Detection 버튼 추가 -->
+    <a href="/real-time" class="real-time-btn">Real-Time Detection</a>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if result_video %}
+        <h2>Object Detection Result</h2>
+        <div class="result-video">
+            <video width="640" height="480" controls>
+                <source src="{{ result_video }}" type="video/avi">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    {% endif %}
+</body>
+</html>

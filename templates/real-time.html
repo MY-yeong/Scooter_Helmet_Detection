@@ -1,0 +1,93 @@
+<!-- templates/real-time.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Object Detection</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #87CEEB; /* 연한 하늘색 */
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .button-container {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #007BFF; /* 하늘색 */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Real-Time Object Detection</h1>
+
+    <div class="video-container">
+        <!-- 최근 이미지를 표시할 img 태그 -->
+        <img id="latest-image">
+    </div>
+
+    <div class="button-container">
+        <!-- main으로 돌아가는 버튼 -->
+        <form action="/" method="get">
+            <button type="submit">Back to Main</button>
+        </form>
+    </div>
+
+    <script>
+        const image = document.getElementById('latest-image');
+
+        function updateLatestImage() {
+            fetch('/latest-image')
+                .then(response => response.text())
+                .then(imagePath => { if (imagePath) image.src = imagePath; })
+                .catch(error => console.error('Error updating latest image:', error));
+        }
+
+        updateLatestImage();  // 초기 이미지 업데이트
+
+        // 0.5초마다 이미지 업데이트
+        setInterval(updateLatestImage, 500);
+    </script>
+</body>
+</html>

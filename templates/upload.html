@@ -1,0 +1,161 @@
+<!-- upload.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection with YOLO - Upload New</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #87CEEB; /* 연한 하늘색 */
+            color: white;
+        }
+
+        header {
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        input[type="submit"] {
+            padding: 10px;
+            background-color: #007BFF; /* 하늘색 */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .go-to-main-btn {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #007BFF; /* 하늘색 */
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .go-to-main-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* 추가된 스타일 */
+        .result-video {
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        img.result-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        p {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Object Detection with YOLO</h1>
+        <h2>Upload New Image/Video</h2>
+    </header>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="video/*,image/*" style="color: white;">
+        <input type="submit" value="Upload and Detect">
+    </form>
+
+    <!-- "main으로 돌아가는 버튼" 추가 -->
+    <a href="/" class="go-to-main-btn">Go to Main</a>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if tmp == 1 %}
+    <h2>Object Detection Result</h2>
+    <div class="result-image">
+        {% for image_path in result_images %}
+            <img src="{{ image_path }}" style="display: none;">
+        {% endfor %}
+    </div>
+
+    <script>
+        // 1초 간격으로 이미지를 하나씩 표시하는 JavaScript 코드
+        var images = document.querySelectorAll('.result-image img');
+        var currentIndex = 0;
+
+        function showImage() {
+            // 모든 이미지를 숨깁니다
+            images.forEach(function(img) {
+                img.style.display = 'none';
+            });
+
+            // 현재 이미지를 표시합니다
+            images[currentIndex].style.display = 'block';
+
+            // 다음 이미지로 이동하거나 처음으로 되돌아갑니다
+            currentIndex = (currentIndex + 1) % images.length;
+        }
+
+        // 첫 번째 이미지를 즉시 표시합니다
+        showImage();
+
+        // 1000밀리초(1초)마다 다음 이미지를 표시합니다
+        setInterval(showImage, 1000);
+    </script>
+    {% endif %}
+
+<!-- 수정된 upload.html -->
+    {% if tmp ==2 %}
+        <h2>Object Detection Result</h2>
+            <div class="result-image">
+                <img src="{{ url_for('static', filename='results/result_with_bbox.jpg') }}" alt="Result Image">
+            </div>
+    {% endif %}
+</body>
+</html>
